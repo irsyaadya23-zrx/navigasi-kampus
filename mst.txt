@@ -1,0 +1,42 @@
+pintu utama,Parkiran APU,2
+pintu utama,Gd. FEB,4
+pintu utama,Gd. Rektorat,1
+Gd. Rektorat,BI Corner,1
+Gd. FEB,Gd. Fisip,2
+Gd. FEB,Suroso,2
+Gd. FEB,Parkiran mobil depan,2
+Gd. FEB,BI Corner,2
+Parkiran APU,Kantin,2
+BI Corner,UPA Bahasa,1
+UPA Bahasa,Lorong Kantin,1
+UPA Bahasa,Suroso,1
+UPA Bahasa,Parkiran mobil depan,1
+Parkiran mobil depan,Suroso,2
+Suroso,Lorong Kantin,1
+Suroso,Perpustakaan,2
+Suroso,Parkiran mobil tengah,1
+Suroso,Gd. Fisip,1
+Gd. Fisip,Gd. FK,2
+Gd. Fisip,Gd. FH,1
+Gd. Fisip,Parkiran mobil tengah,1
+Lorong Kantin,Perpustakaan,2
+Lorong Kantin,Kantin,1
+Parkiran mobil tengah,Perpustakaan,3
+Parkiran mobil tengah,Gd. FH,2
+Parkiran mobil tengah,Masjid,2
+Perpustakaan,Dewi Sartika,1
+Perpustakaan,Masjid,3
+Gd. FH,K.H. Dewantara,2
+Gd. FH,Parkiran FH,1
+Gd. FH,Gd. FK,1
+Gd. FK,Pintu masuk belakang,2
+Masjid,K.H. Dewantara,1
+Masjid,Dewi Sartika,2
+K.H. Dewantara,Parkiran Belakang,2
+Parkiran FH,Parkiran Belakang,2
+Parkiran FH,Pintu keluar belakang,2
+Pintu masuk belakang,Pintu keluar belakang,3
+Pintu keluar belakang,Pintu Beska,2
+Pintu Beska,Beska,1
+Parkiran Belakang,Beska,1
+Pintu utama,Lapangan basket,6
