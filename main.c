@@ -7,11 +7,10 @@
 #define MAX_NODES 30
 #define MAX_NAME_LEN 50
 #define INF 999999
-#define ADMIN_PASSWORD "admin123" // <-- Kamu bisa ganti password-nya di sini
+#define ADMIN_PASSWORD "admin123" // password buat admin
+#define GAMBAR_DENAH "denah_UPNVJ.png"
 
-// ==========================================
-// 1. STRUKTUR DATA UTAMA
-// ==========================================
+// STRUKTUR DATA UTAMA
 
 char locationNames[MAX_NODES][MAX_NAME_LEN];
 int totalLocations = 0;
@@ -43,9 +42,7 @@ typedef struct StackNode {
 
 StackNode* historyTop = NULL;
 
-// ==========================================
-// 2. FUNGSI BANTUAN (Graph, BST, Stack)
-// ==========================================
+// FUNGSI BANTUAN (Graph, BST, Stack)
 
 void initGraph() {
     for (int i = 0; i < MAX_NODES; i++) graph[i] = NULL;
@@ -98,9 +95,7 @@ int getLocationId(char* name) {
     return id;
 }
 
-// ==========================================
-// PERSISTENSI DATA (FILE REPOSITORY)
-// ==========================================
+// HUBUNGIN KE FILE MST.txt
 
 void loadDataFromFile(const char* filename) {
     FILE* file = fopen(filename, "r");
@@ -142,9 +137,7 @@ void saveDataToFile(const char* filename) {
     fclose(file);
 }
 
-// ==========================================
-// ENGINE CRUD (KHUSUS ADMIN)
-// ==========================================
+// ENGINE CRUD (BUAT ADMIN)
 
 void displayAllEdges() {
     printf("\n--- DAFTAR SELURUH JALUR HUBUNG KAMPUS ---\n");
@@ -200,9 +193,7 @@ bool deleteEdge(int src, int dest) {
     return (d1 && d2);
 }
 
-// ==========================================
 // STACK HISTORY
-// ==========================================
 
 void pushHistory(int id) {
     StackNode* newNode = (StackNode*)malloc(sizeof(StackNode));
@@ -235,9 +226,7 @@ void printHistory() {
     }
 }
 
-// ==========================================
-// DIJKSTRA ALGORITHM
-// ==========================================
+// ALGORITMA DIJKSTRA
 
 void findShortestPath(int start, int target) {
     int dist[MAX_NODES];
@@ -310,12 +299,36 @@ void findShortestPath(int start, int target) {
         }
     }
     printf("============================================\n");
+
+    // Kasih Denah
+    printf("\n[Sistem] Menampilkan visualisasi denah kampus...\n");
+    printf("(Mohon periksa jendela baru yang terbuka)\n");
+
+    // Buka gambar di default OS
+    #ifdef _WIN32
+        // Windows OS
+        char cmd[100];
+        sprintf(cmd, "start %s", GAMBAR_DENAH);
+        system(cmd);
+    #elif __APPLE__
+        // macOS
+        char cmd[100];
+        sprintf(cmd, "open %s", GAMBAR_DENAH);
+        system(cmd);
+    #else
+        // Linux
+        char cmd[100];
+        sprintf(cmd, "xdg-open %s 2>/dev/null", GAMBAR_DENAH);
+        system(cmd);
+    #endif
+
+    printf("=> Tekan ENTER di console ini untuk melanjutkan.");
+    getchar();
+
     pushHistory(target);
 }
 
-// ==========================================
 // INTERFACE SUB-MENU CRUD (SETELAH LOGIN)
-// ==========================================
 
 void handleCRUDMenu() {
     int subPilihan;
@@ -404,9 +417,7 @@ void handleCRUDMenu() {
     } while (subPilihan != 0);
 }
 
-// ==========================================
-// MENU UTAMA (SUDUT PANDANG USER UMUM)
-// ==========================================
+// MENU UTAMA (USER UMUM)
 
 void printMenu() {
     printf("\n============================================\n");
@@ -417,7 +428,7 @@ void printMenu() {
     printf("3. Navigasi Rute Terdekat\n");
     printf("4. Lihat Riwayat Penelusuran\n");
     printf("5. Undo Riwayat Terakhir\n");
-    printf("6. Admin\n"); // <-- Menu admin terkunci password
+    printf("6. Admin\n");
     printf("0. Keluar\n");
     printf("Pilih menu: ");
 }
@@ -436,7 +447,7 @@ int main() {
             printf("Masukkan angka yang valid!\n");
             break;
         }
-        getchar(); // Bersihkan buffer newline
+        getchar();
 
         switch (pilihan) {
             case 1:
@@ -485,11 +496,11 @@ int main() {
             case 6: // PROSES AUTENTIKASI ADMIN
                 printf("Masukkan Password Admin: ");
                 fgets(inputPass, sizeof(inputPass), stdin);
-                inputPass[strcspn(inputPass, "\n")] = 0; // Hapus enter
+                inputPass[strcspn(inputPass, "\n")] = 0;
 
                 if (strcmp(inputPass, ADMIN_PASSWORD) == 0) {
                     printf("\n[Sukses] Login Berhasil! Membuka Fitur Manajemen...\n");
-                    handleCRUDMenu(); // Masuk ke panel CRUD jika password benar
+                    handleCRUDMenu();
                 } else {
                     printf("\n[Gagal] Password Salah! Akses ditolak.\n");
                 }
